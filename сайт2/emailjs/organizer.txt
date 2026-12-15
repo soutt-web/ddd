@@ -1,0 +1,13 @@
+Шаблон уведомления организатору (необязательно).
+EmailJS: Email Templates → Create → Settings:
+  To Email  = ваш адрес (впишите обычным текстом)
+  Subject   = Новая заявка: {{name}}
+  Reply To  = {{email}}
+Content (обычный текст):
+
+Имя: {{name}}
+Возраст: {{age}}
+Email: {{email}}
+Направление: {{track}}
+Роль: {{role}}
+Язык: {{lang}}

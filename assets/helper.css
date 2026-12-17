@@ -1,0 +1,95 @@
+/* SPACE/CAMP — кнопка-помощник. Цвет кнопки меняется одной переменной --sc-help-btn */
+.sc-help{
+  --sc-help-btn:var(--accent,#d68a55);
+  --sc-help-btn-text:#17120e;
+  position:fixed;right:24px;bottom:24px;z-index:70;
+  font-family:var(--b-font,system-ui,sans-serif);
+}
+
+/* круглая кнопка */
+.sc-help-toggle{
+  position:relative;width:60px;height:60px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--sc-help-btn);color:var(--sc-help-btn-text);
+  display:grid;place-items:center;
+  box-shadow:0 8px 24px #00000080,0 0 0 1px #ffffff1a inset;
+  transition:transform .25s,box-shadow .25s;
+}
+.sc-help-toggle:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px #0000009a,0 0 18px color-mix(in srgb,var(--sc-help-btn) 45%,transparent)}
+.sc-help-toggle:focus-visible,.sc-help-close:focus-visible,.sc-q:focus-visible,.sc-back:focus-visible,.sc-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sc-help-toggle svg{width:30px;height:30px;grid-area:1/1;transition:transform .3s,opacity .2s}
+.sc-help-toggle .ic-close{opacity:0;transform:rotate(-90deg) scale(.6)}
+.sc-help.open .ic-chat{opacity:0;transform:rotate(90deg) scale(.6)}
+.sc-help.open .ic-close{opacity:1;transform:none}
+/* мягкая пульсация, пока окно закрыто */
+.sc-help:not(.open) .sc-help-toggle::after{
+  content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--sc-help-btn);
+  animation:scHelpPulse 2.8s ease-out infinite;pointer-events:none;
+}
+@keyframes scHelpPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+
+/* окно */
+.sc-help-panel{
+  position:absolute;right:0;bottom:78px;width:360px;max-width:calc(100vw - 32px);
+  max-height:min(540px,calc(100vh - 130px));display:flex;flex-direction:column;
+  background:var(--card,#191b1d);border:1px solid var(--line,#ffffff1f);border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 60px #000000b0;
+  transform-origin:100% 100%;animation:scHelpIn .28s ease both;
+}
+.sc-help-panel[hidden]{display:none}
+@keyframes scHelpIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
+.sc-help-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:16px 18px;background:var(--card2,#222426);border-bottom:1px solid var(--line,#ffffff1f);
+}
+.sc-help-title{display:block;font:700 18px/1.2 var(--h-font,inherit);color:var(--text,#f2f1ed)}
+.sc-help-sub{display:block;margin-top:2px;font-size:13px;color:var(--muted,#b4b6b7)}
+.sc-help-close{
+  flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#ffffff1f);
+  background:none;color:var(--muted,#b4b6b7);font-size:22px;line-height:1;cursor:pointer;transition:.2s;
+}
+.sc-help-close:hover{color:#fff;border-color:var(--sc-help-btn)}
+
+.sc-help-body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+
+/* сообщения */
+.sc-msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:15px;line-height:1.55;color:var(--text,#f2f1ed)}
+.sc-msg.bot{align-self:flex-start;background:var(--card2,#222426);border-bottom-left-radius:4px}
+.sc-msg.user{align-self:flex-end;background:var(--sc-help-btn);color:var(--sc-help-btn-text);font-weight:600;border-bottom-right-radius:4px}
+.sc-msg a{color:var(--sc-help-btn);border-bottom:1px solid color-mix(in srgb,var(--sc-help-btn) 40%,transparent)}
+.sc-msg.typing{display:flex;gap:5px;padding:15px 16px}
+.sc-msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted,#b4b6b7);animation:scHelpDot 1s infinite ease-in-out}
+.sc-msg.typing i:nth-child(2){animation-delay:.15s}
+.sc-msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes scHelpDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+/* список вопросов */
+.sc-q-list{display:flex;flex-direction:column;gap:8px}
+.sc-q{
+  text-align:left;width:100%;padding:11px 14px;border-radius:12px;cursor:pointer;
+  background:none;color:var(--text,#f2f1ed);font-size:15px;line-height:1.4;
+  border:1px solid var(--line,#ffffff1f);transition:.2s;
+}
+.sc-q:hover{border-color:var(--sc-help-btn);background:color-mix(in srgb,var(--sc-help-btn) 10%,transparent);transform:translateX(3px)}
+
+/* ссылка под ответом и «назад» */
+.sc-link{
+  display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;border:0!important;
+  background:var(--sc-help-btn);color:var(--sc-help-btn-text)!important;font-weight:700;font-size:14px;
+}
+.sc-back{
+  align-self:flex-start;background:none;border:1px solid var(--line,#ffffff1f);color:var(--text,#f2f1ed);
+  border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;
+}
+.sc-back:hover{border-color:var(--sc-help-btn);color:var(--sc-help-btn)}
+.sc-more{margin:2px 0 0;font-size:13px;color:var(--dim,#8a8d8f)}
+.sc-more a{color:var(--sc-help-btn);border-bottom:1px solid color-mix(in srgb,var(--sc-help-btn) 40%,transparent)}
+
+@media(max-width:480px){
+  .sc-help{right:16px;bottom:16px}
+  .sc-help-toggle{width:56px;height:56px}
+  .sc-help-panel{width:calc(100vw - 32px);bottom:72px;max-height:calc(100vh - 110px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sc-help:not(.open) .sc-help-toggle::after{animation:none;display:none}
+}
